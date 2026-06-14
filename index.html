@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancasila - Media Pembelajaran Interaktif Fase E</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        garuda: {
+                            red: '#B91C1C',    /* Merah Bendera */
+                            gold: '#D97706',   /* Emas Lambang */
+                            dark: '#1E293B',   /* Slate gelap */
+                            light: '#F8FAFC',  /* Slate sangat terang */
+                            cream: '#FFFBEB',  /* Background hangat */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-amber-50/20 to-slate-100 font-sans text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo & Brand -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-garuda-red p-2 rounded-xl text-white shadow-md shadow-red-200">
+                        <i class="fa-solid fa-monument text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-900 tracking-tight block text-sm sm:text-base">PANCASILA FASE E</span>
+                        <span class="text-xs text-slate-500 font-medium">SMA Kelas X - Kurikulum Merdeka</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="hidden md:flex space-x-1 bg-slate-100/80 p-1 rounded-xl">
+                    <button onclick="switchTab('beranda')" id="btn-beranda" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-sm">
+                        <i class="fa-solid fa-house mr-1.5"></i> Beranda
+                    </button>
+                    <button onclick="switchTab('tujuan')" id="btn-tujuan" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-bullseye mr-1.5"></i> Tujuan
+                    </button>
+                    <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-book-open mr-1.5"></i> Materi
+                    </button>
+                    <button onclick="switchTab('media-ar')" id="btn-media-ar" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-cube mr-1.5"></i> Media 3D/AR
+                    </button>
+                    <button onclick="switchTab('kuis')" id="btn-kuis" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-circle-question mr-1.5"></i> Kuis Interaktif
+                    </button>
+                </nav>
+
+                <!-- Profile / Author Badges -->
+                <div class="flex items-center space-x-2">
+                    <a href="https://asblr.com/KwRUct" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-amber-50 hover:bg-amber-100 border border-amber-200/60 px-3 py-1.5 rounded-xl transition text-xs font-medium text-amber-800">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                        </span>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span class="hidden sm:inline">Penyusun:</span>
+                        <span class="font-semibold underline">Assemblr Space</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation (Bottom Bar) -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-2xl z-50 py-2 px-4 flex justify-around">
+        <button onclick="switchTab('beranda')" class="mob-tab-btn text-center flex flex-col items-center text-garuda-red" id="mob-btn-beranda">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] mt-1 font-medium">Beranda</span>
+        </button>
+        <button onclick="switchTab('tujuan')" class="mob-tab-btn text-center flex flex-col items-center text-slate-400" id="mob-btn-tujuan">
+            <i class="fa-solid fa-bullseye text-lg"></i>
+            <span class="text-[10px] mt-1 font-medium">Tujuan</span>
+        </button>
+        <button onclick="switchTab('materi')" class="mob-tab-btn text-center flex flex-col items-center text-slate-400" id="mob-btn-materi">
+            <i class="fa-solid fa-book-open text-lg"></i>
+            <span class="text-[10px] mt-1 font-medium">Materi</span>
+        </button>
+        <button onclick="switchTab('media-ar')" class="mob-tab-btn text-center flex flex-col items-center text-slate-400" id="mob-btn-media-ar">
+            <i class="fa-solid fa-cube text-lg"></i>
+            <span class="text-[10px] mt-1 font-medium">Media AR</span>
+        </button>
+        <button onclick="switchTab('kuis')" class="mob-tab-btn text-center flex flex-col items-center text-slate-400" id="mob-btn-kuis">
+            <i class="fa-solid fa-circle-question text-lg"></i>
+            <span class="text-[10px] mt-1 font-medium">Kuis</span>
+        </button>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 mb-16 md:mb-6">
+
+        <!-- TAB 1: BERANDA -->
+        <section id="tab-content-beranda" class="tab-pane block space-y-6 animate-fadeIn">
+            <!-- Hero Card -->
+            <div class="relative bg-gradient-to-r from-slate-900 via-slate-800 to-red-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#e11d48_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                
+                <div class="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-garuda-red text-white">
+                            <i class="fa-solid fa-sparkles mr-1"></i> Interactive Learning Platform
+                        </span>
+                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
+                            Pancasila sebagai <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-red-400">Pemersatu Bangsa</span>
+                        </h1>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-md">
+                            Mari jelajahi kedudukan, sejarah, serta aktualisasi Pancasila dalam kehidupan sehari-hari di era digital dengan media pembelajaran 3D dan Augmented Reality (AR).
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="switchTab('materi')" class="bg-white hover:bg-slate-100 text-slate-900 font-bold px-5 py-3 rounded-2xl text-xs sm:text-sm shadow-md transition-all flex items-center">
+                                Mulai Belajar <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                            <button onclick="switchTab('media-ar')" class="bg-red-700/60 hover:bg-red-700 border border-red-500/40 text-white font-bold px-5 py-3 rounded-2xl text-xs sm:text-sm transition-all flex items-center">
+                                <i class="fa-solid fa-cube mr-2"></i> Buka Media 3D
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative Element -->
+                    <div class="flex justify-center">
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+                            <!-- Background Glowing Ring -->
+                            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-amber-500/20 to-red-600/30 blur-2xl animate-pulse"></div>
+                            
+                            <!-- Main Emblem Card -->
+                            <div class="w-48 h-48 sm:w-56 sm:h-56 bg-slate-800/80 backdrop-blur border border-slate-700 rounded-2xl shadow-inner p-6 flex flex-col justify-between items-center text-center">
+                                <div class="bg-amber-500/10 p-3 rounded-full text-amber-400 border border-amber-500/20">
+                                    <i class="fa-solid fa-shield-halved text-4xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-amber-400">Garuda Pancasila</h4>
+                                    <p class="text-[10px] text-slate-400 mt-1">Bhineka Tunggal Ika</p>
+                                </div>
+                                <div class="text-[10px] text-slate-500">Fase E • Kelas X</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div onclick="switchTab('tujuan')" class="bg-white hover:bg-slate-50 p-5 rounded-2xl border border-slate-200/60 shadow-sm cursor-pointer transition group">
+                    <div class="bg-blue-50 group-hover:bg-blue-100 p-3 rounded-xl w-fit text-blue-600 transition">
+                        <i class="fa-solid fa-bullseye text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-900 mt-4">Tujuan Pembelajaran</h3>
+                    <p class="text-xs text-slate-500 mt-1.5">Apa saja kompetensi utama Pancasila Fase E yang harus kamu kuasai?</p>
+                </div>
+
+                <div onclick="switchTab('materi')" class="bg-white hover:bg-slate-50 p-5 rounded-2xl border border-slate-200/60 shadow-sm cursor-pointer transition group">
+                    <div class="bg-emerald-50 group-hover:bg-emerald-100 p-3 rounded-xl w-fit text-emerald-600 transition">
+                        <i class="fa-solid fa-book-open text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-900 mt-4">Materi Terstruktur</h3>
+                    <p class="text-xs text-slate-500 mt-1.5">Mulai dari gagasan pendiri negara hingga tantangan masa depan bangsa.</p>
+                </div>
+
+                <div onclick="switchTab('media-ar')" class="bg-white hover:bg-slate-50 p-5 rounded-2xl border border-slate-200/60 shadow-sm cursor-pointer transition group">
+                    <div class="bg-amber-50 group-hover:bg-amber-100 p-3 rounded-xl w-fit text-amber-600 transition">
+                        <i class="fa-solid fa-cube text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-900 mt-4">Visualisasi 3D / AR</h3>
+                    <p class="text-xs text-slate-500 mt-1.5">Mempelajari simbol, urutan lambang, & tatanan gotong royong dengan visual 3D.</p>
+                </div>
+
+                <div onclick="switchTab('kuis')" class="bg-white hover:bg-slate-50 p-5 rounded-2xl border border-slate-200/60 shadow-sm cursor-pointer transition group">
+                    <div class="bg-rose-50 group-hover:bg-rose-100 p-3 rounded-xl w-fit text-rose-600 transition">
+                        <i class="fa-solid fa-circle-question text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-900 mt-4">Kuis Interaktif</h3>
+                    <p class="text-xs text-slate-500 mt-1.5">Uji kemampuan dan pemahamanmu dengan 5 pertanyaan studi kasus.</p>
+                </div>
+            </div>
+
+            <!-- Assemblr Edu Promo Section -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/60 shadow-sm flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="space-y-3 max-w-xl">
+                    <h3 class="font-bold text-lg text-slate-900">Materi Augmented Reality (AR)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Dengan platform ini, belajar Pancasila tidak lagi membosankan! Melalui kolaborasi media 3D dari penyusun di Assemblr Edu, kamu dapat memvisualisasikan lambang Garuda Pancasila dan interaksi sosial secara nyata di ruang kelasmu.
+                    </p>
+                    <div class="flex items-center space-x-3 text-xs font-semibold text-slate-500 pt-2">
+                        <span><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Interaktif</span>
+                        <span><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Berbasis Web</span>
+                        <span><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Dukungan AR</span>
+                    </div>
+                </div>
+                <div class="flex-shrink-0 w-full md:w-auto">
+                    <button onclick="switchTab('media-ar')" class="w-full md:w-auto bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-3.5 rounded-2xl text-xs sm:text-sm shadow-md transition-all flex items-center justify-center">
+                        <i class="fa-solid fa-vr-cardboard mr-2 text-lg"></i> Jelajahi Objek 3D
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: TUJUAN PEMBELAJARAN -->
+        <section id="tab-content-tujuan" class="tab-pane hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/60 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <h2 class="font-serif text-2xl font-bold text-slate-900">Tujuan Pembelajaran</h2>
+                    <p class="text-xs text-slate-500 mt-1">Capaian Pembelajaran (CP) Pendidikan Pancasila Fase E (Kelas X SMA)</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <!-- TP 1 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <span class="w-8 h-8 rounded-lg bg-red-100 text-red-700 flex items-center justify-center text-xs font-extrabold">TP 1</span>
+                            <h4 class="font-bold text-sm text-slate-800">Gagasan Pendiri Bangsa</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Peserta didik dapat membandingkan dan menganalisis cara pandang para pendiri negara (Muhammad Yamin, Soepomo, dan Ir. Soekarno) tentang rumusan Pancasila sebagai dasar negara.
+                            </p>
+                        </div>
+                        <div class="pt-4 text-[10px] text-slate-400 flex items-center">
+                            <i class="fa-solid fa-circle-nodes mr-1.5"></i> Dimensi: Bernalar Kritis
+                        </div>
+                    </div>
+
+                    <!-- TP 2 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-extrabold">TP 2</span>
+                            <h4 class="font-bold text-sm text-slate-800">Fungsi & Kedudukan</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Peserta didik mampu mengidentifikasi dan menguraikan fungsi serta kedudukan Pancasila sebagai dasar negara, ideologi negara, dan identitas nasional dalam kerangka NKRI.
+                            </p>
+                        </div>
+                        <div class="pt-4 text-[10px] text-slate-400 flex items-center">
+                            <i class="fa-solid fa-circle-nodes mr-1.5"></i> Dimensi: Kebinekaan Global
+                        </div>
+                    </div>
+
+                    <!-- TP 3 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-extrabold">TP 3</span>
+                            <h4 class="font-bold text-sm text-slate-800">Aktualisasi Nilai</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Peserta didik mampu mempraktikkan dan menerapkan nilai-nilai Pancasila dalam kehidupan sehari-hari secara kolaboratif, kreatif, serta mengatasi tantangan lokal dan global.
+                            </p>
+                        </div>
+                        <div class="pt-4 text-[10px] text-slate-400 flex items-center">
+                            <i class="fa-solid fa-circle-nodes mr-1.5"></i> Dimensi: Bergotong Royong
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profil Pelajar Pancasila Callout -->
+                <div class="p-5 rounded-2xl bg-gradient-to-r from-red-50 to-amber-50 border border-amber-100 flex items-start gap-4">
+                    <div class="p-3 bg-white rounded-xl shadow-sm text-amber-600 flex-shrink-0">
+                        <i class="fa-solid fa-person-circle-check text-xl"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-sm text-slate-800">Keterkaitan dengan Profil Pelajar Pancasila (P3)</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Media pembelajaran ini dirancang khusus untuk memperkuat elemen beriman, bertakwa kepada Tuhan YME, berkebinekaan global, bergotong royong, mandiri, bernalar kritis, dan kreatif di setiap aktivitas pembelajarannya.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: URAIAN MATERI -->
+        <section id="tab-content-materi" class="tab-pane hidden space-y-6 animate-fadeIn">
+            <div class="grid lg:grid-cols-4 gap-6">
+                <!-- Sidebar Menu Materi (Left side) -->
+                <div class="lg:col-span-1 space-y-2">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+                        <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase block mb-3">Daftar Bahasan</span>
+                        <div class="space-y-1.5" id="materi-menu">
+                            <button onclick="switchMateriSub('materi-1')" id="btn-materi-1" class="materi-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition bg-slate-900 text-white shadow-sm flex items-center">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 mr-2"></span> Sejarah Lahirnya Pancasila
+                            </button>
+                            <button onclick="switchMateriSub('materi-2')" id="btn-materi-2" class="materi-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100 flex items-center">
+                                <span class="w-2 h-2 rounded-full bg-slate-400 mr-2"></span> Pancasila sebagai Ideologi
+                            </button>
+                            <button onclick="switchMateriSub('materi-3')" id="btn-materi-3" class="materi-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100 flex items-center">
+                                <span class="w-2 h-2 rounded-full bg-slate-400 mr-2"></span> Nilai dalam Kehidupan Nyata
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Shortcut to Assemblr inside Materi -->
+                    <div class="bg-gradient-to-br from-amber-500 to-amber-600 text-slate-950 p-4 rounded-2xl shadow-md space-y-2">
+                        <i class="fa-solid fa-cube text-xl"></i>
+                        <h5 class="font-bold text-xs">Visualisasi 3D</h5>
+                        <p class="text-[10px] text-slate-850 leading-normal">Gunakan model 3D interaktif untuk memperdalam pemahaman materi.</p>
+                        <button onclick="switchTab('media-ar')" class="w-full bg-white text-slate-900 font-extrabold text-[10px] py-2 rounded-lg hover:bg-slate-50 transition">
+                            Buka Media 3D Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Content Area (Right side) -->
+                <div class="lg:col-span-3">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/60 shadow-sm min-h-[450px] flex flex-col justify-between">
+                        
+                        <!-- SUB MATERI 1: SEJARAH -->
+                        <div id="materi-content-materi-1" class="materi-content-pane space-y-5 block">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold bg-red-100 text-red-800">
+                                Bagian 1: Konsep & Sejarah
+                            </span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Perumusan Gagasan Pancasila sebagai Dasar Negara</h3>
+                            
+                            <div class="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-4">
+                                <p>
+                                    Lahirnya Pancasila diawali dari janji kemerdekaan dari pemerintah Jepang dalam sidang BPUPK (Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan) yang berlangsung dalam dua gelombang. Sidang pertama pada tanggal <strong class="text-slate-800">29 Mei s.d. 1 Juni 1945</strong> berfokus pada pembahasan mengenai falsafah negara atau dasar negara.
+                                </p>
+                                
+                                <div class="bg-amber-50/50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2 my-3">
+                                    <h4 class="font-bold text-xs text-amber-900">Peran Penting Tokoh Perumus</h4>
+                                    <ul class="list-disc list-inside text-xs text-slate-700 space-y-1.5 pl-1">
+                                        <li><strong class="text-slate-900">Muh. Yamin (29 Mei 1945):</strong> Mengusulkan 5 dasar secara lisan dan tertulis, menekankan pada azas peri kebangsaan, kemanusiaan, ketuhanan, kerakyatan, dan kesejahteraan rakyat.</li>
+                                        <li><strong class="text-slate-900">Prof. Dr. Soepomo (31 Mei 1945):</strong> Mengajukan teori integralistik (negara persatuan) yang sangat khas dengan kepribadian kekeluargaan di Indonesia.</li>
+                                        <li><strong class="text-slate-900">Ir. Soekarno (1 Juni 1945):</strong> Menyampaikan pidato monumental yang pertama kali memperkenalkan istilah <strong class="text-slate-900">Pancasila</strong> (Lima Sila) dengan memerasnya pula menjadi Trisila dan Ekasila (gotong royong).</li>
+                                    </ul>
+                                </div>
+
+                                <p>
+                                    Setelah melalui proses panjang di <strong class="text-slate-800">Panitia Sembilan</strong> yang melahirkan Piagam Jakarta (22 Juni 1945), akhirnya pada sidang PPKI tanggal <strong class="text-slate-800">18 Agustus 1945</strong>, Pancasila disahkan secara resmi tercantum dalam Pembukaan UUD NRI Tahun 1945 sebagai dasar negara yang sah.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- SUB MATERI 2: KEDUDUKAN -->
+                        <div id="materi-content-materi-2" class="materi-content-pane space-y-5 hidden">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">
+                                Bagian 2: Fungsi & Kedudukan
+                            </span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Kedudukan Pancasila dalam Sistem Ketatanegaraan</h3>
+                            
+                            <div class="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-4">
+                                <p>
+                                    Sebagai dasar falsafah, Pancasila menempati posisi yang fundamental dan kokoh. Setidaknya terdapat tiga dimensi utama fungsi Pancasila dalam ketatanegaraan:
+                                </p>
+                                
+                                <div class="grid sm:grid-cols-3 gap-3 my-3">
+                                    <div class="p-4 bg-slate-50 border border-slate-100 rounded-xl space-y-2">
+                                        <div class="text-amber-500 font-bold text-sm"><i class="fa-solid fa-gavel"></i> Dasar Negara</div>
+                                        <p class="text-[11px] text-slate-500">Menjadi sumber dari segala sumber hukum di Indonesia. Semua produk regulasi tidak boleh bertentangan dengan Pancasila.</p>
+                                    </div>
+                                    <div class="p-4 bg-slate-50 border border-slate-100 rounded-xl space-y-2">
+                                        <div class="text-red-500 font-bold text-sm"><i class="fa-solid fa-compass"></i> Pandangan Hidup</div>
+                                        <p class="text-[11px] text-slate-500">Berfungsi sebagai petunjuk arah (kompas) dalam menata perilaku, etika, dan kehidupan bermasyarakat.</p>
+                                    </div>
+                                    <div class="p-4 bg-slate-50 border border-slate-100 rounded-xl space-y-2">
+                                        <div class="text-emerald-500 font-bold text-sm"><i class="fa-solid fa-fingerprint"></i> Identitas Nasional</div>
+                                        <p class="text-[11px] text-slate-500">Menjadi ciri khas bangsa yang membedakan Indonesia dengan entitas bangsa lain di kancah global.</p>
+                                    </div>
+                                </div>
+
+                                <p>
+                                    Sebagai ideologi terbuka, Pancasila dinamis dan adaptif terhadap perkembangan zaman tanpa kehilangan nilai-nilai esensialnya. Hal ini penting agar relevansi Pancasila tetap terjaga guna mengawal kemajuan bangsa.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- SUB MATERI 3: IMPLEMENTASI -->
+                        <div id="materi-content-materi-3" class="materi-content-pane space-y-5 hidden">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">
+                                Bagian 3: Penerapan Praktis
+                            </span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Implementasi Nilai Pancasila & Tantangan Era Digital</h3>
+                            
+                            <div class="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-4">
+                                <p>
+                                    Menghidupkan Pancasila bukan sekadar menghafalnya, melainkan menerapkannya dalam tindakan nyata (aktualisasi subjektif). Berikut beberapa wujud pengamalan yang selaras dengan tantangan modern saat ini:
+                                </p>
+                                
+                                <ul class="space-y-2.5">
+                                    <li class="flex items-start">
+                                        <span class="bg-red-100 text-red-700 font-bold text-xs px-2 py-0.5 rounded-md mr-3 mt-0.5">Sila 1 & 2</span>
+                                        <div>
+                                            <strong class="text-slate-800"> Toleransi Digital:</strong> Menghargai keyakinan orang lain di media sosial serta tidak menyebarkan kebencian (cyberbullying) yang merendahkan harkat manusia.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-amber-100 text-amber-700 font-bold text-xs px-2 py-0.5 rounded-md mr-3 mt-0.5">Sila 3</span>
+                                        <div>
+                                            <strong class="text-slate-800"> Kampanye Cinta Tanah Air:</strong> Menggunakan dan mempromosikan produk lokal serta melestarikan budaya nusantara secara kreatif lewat konten digital.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-blue-100 text-blue-700 font-bold text-xs px-2 py-0.5 rounded-md mr-3 mt-0.5">Sila 4 & 5</span>
+                                        <div>
+                                            <strong class="text-slate-800"> Musyawarah & Keadilan Sosial:</strong> Berpartisipasi dalam diskusi publik secara santun serta menerapkan etika tolong-menolong (crowdfunding, aksi sosial virtual) kepada kelompok marjinal.
+                                        </div>
+                                    </li>
+                                </ul>
+
+                                <div class="bg-slate-100 p-4 rounded-xl text-xs text-slate-500 italic flex items-center">
+                                    <i class="fa-solid fa-quote-left text-slate-400 text-lg mr-3"></i>
+                                    "Jika gotong royong adalah intisari Pancasila, maka gotong royong digital adalah bahan bakar kolaborasi masa depan pemuda Indonesia."
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress / Footer dalam tab Materi -->
+                        <div class="pt-6 border-t border-slate-100 flex justify-between items-center text-xs">
+                            <span class="text-slate-400">Pendidikan Pancasila Fase E - Kelas X</span>
+                            <button onclick="switchTab('media-ar')" class="text-amber-600 hover:text-amber-700 font-bold flex items-center">
+                                Lanjut ke Media 3D <i class="fa-solid fa-chevron-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: EMBED MEDIA AR ASSEMBLR -->
+        <section id="tab-content-media-ar" class="tab-pane hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/60 shadow-sm space-y-6">
+                <!-- Title and Link Info -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 mb-1.5">
+                            <i class="fa-solid fa-cube mr-1"></i> Media Interaktif 3D & AR
+                        </span>
+                        <h2 class="font-serif text-2xl font-bold text-slate-900">Virtual 3D Garuda & Gotong Royong</h2>
+                        <p class="text-xs text-slate-500 mt-1">Interaksi visual multi-dimensi persembahan <a href="https://asblr.com/KwRUct" target="_blank" class="text-amber-600 underline font-semibold">https://asblr.com/KwRUct</a></p>
+                    </div>
+                    
+                    <!-- Real-Time Embed Config (User Value Add) -->
+                    <div class="w-full sm:w-auto bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <div class="flex-grow">
+                            <label for="embed-url" class="block text-[10px] font-bold text-slate-400 mb-1">Tautan Embed Assemblr</label>
+                            <input type="text" id="embed-url" value="https://assemblrworld.com/web/player/garuda-pancasila-interactive" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs w-full sm:w-72 focus:outline-none focus:ring-1 focus:ring-amber-400 font-mono text-slate-600" placeholder="Masukkan URL player Assemblr...">
+                        </div>
+                        <button onclick="updateEmbed()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-3 py-2 rounded-lg text-xs transition flex-shrink-0 self-end sm:self-auto">
+                            Terapkan <i class="fa-solid fa-arrows-rotate ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Iframe Container Mockup -->
+                <div class="relative bg-slate-950 rounded-2xl overflow-hidden aspect-video w-full shadow-lg border border-slate-800">
+                    <!-- Loading State / Fallback -->
+                    <div id="iframe-loading" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 text-white z-0 p-4 text-center">
+                        <div class="animate-spin text-amber-500 text-4xl mb-4">
+                            <i class="fa-solid fa-circle-notch"></i>
+                        </div>
+                        <h3 class="font-bold text-base mb-1">Sedang Memuat Modul 3D...</h3>
+                        <p class="text-xs text-slate-400 max-w-sm">Mohon tunggu sementara kami menghubungkan dengan visualisasi 3D Assemblr Edu.</p>
+                    </div>
+
+                    <!-- Embed Iframe (By default points to a generic visual space or custom, updated by input) -->
+                    <iframe 
+                        id="assemblr-iframe"
+                        src="https://assemblrworld.com/web/player/garuda-pancasila-interactive" 
+                        class="absolute inset-0 w-full h-full border-0 z-10" 
+                        allowfullscreen 
+                        allow="xr-spatial-tracking; autoplay"
+                        onload="document.getElementById('iframe-loading').style.display = 'none';">
+                    </iframe>
+                </div>
+
+                <!-- AR Guide / Instructions -->
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-amber-50/40 border border-amber-100 flex gap-3">
+                        <span class="text-amber-600 text-lg mt-0.5"><i class="fa-solid fa-hand-pointer"></i></span>
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-800">Navigasi Sentuh / Klik</h4>
+                            <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Gunakan klik & seret untuk memutar objek 3D. Gunakan scroll atau cubit layar untuk zoom in/out.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50/40 border border-amber-100 flex gap-3">
+                        <span class="text-amber-600 text-lg mt-0.5"><i class="fa-solid fa-qrcode"></i></span>
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-800">Scan Kode QR AR</h4>
+                            <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Melalui tombol AR di dalam player, Anda bisa menampilkan model ini secara nyata di meja belajar Anda dengan mengunduh aplikasi Assemblr.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50/40 border border-amber-100 flex gap-3">
+                        <span class="text-amber-600 text-lg mt-0.5"><i class="fa-solid fa-shield-cat"></i></span>
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-800">Detail Visual</h4>
+                            <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Analisis bagian tameng, helai bulu sayap, ekor, dan cakar Garuda Pancasila secara visual 360 derajat.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: KUIS INTERAKTIF -->
+        <section id="tab-content-kuis" class="tab-pane hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/60 shadow-sm">
+                <!-- Quiz Header -->
+                <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-center">
+                    <div>
+                        <h2 class="font-serif text-2xl font-bold text-slate-900">Evaluasi Pemahaman</h2>
+                        <p class="text-xs text-slate-500 mt-1">Uji kompetensi materi Pancasila dengan 5 soal studi kasus.</p>
+                    </div>
+                    <div class="bg-red-50 text-red-700 px-3 py-1.5 rounded-xl text-xs font-bold border border-red-100">
+                        <span id="quiz-progress-text">Soal 1 dari 5</span>
+                    </div>
+                </div>
+
+                <!-- Quiz Progress Bar -->
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-6">
+                    <div id="quiz-progress-bar" class="bg-gradient-to-r from-red-600 to-amber-500 h-full w-1/5 transition-all duration-300"></div>
+                </div>
+
+                <!-- QUIZ SCREEN -->
+                <div id="quiz-play-screen" class="space-y-6">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Pertanyaan</span>
+                        <p id="quiz-question" class="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">
+                            Loading pertanyaan...
+                        </p>
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div id="quiz-options" class="grid sm:grid-cols-2 gap-3">
+                        <!-- Options generated via JS -->
+                    </div>
+
+                    <!-- Explanation Card (Initially Hidden) -->
+                    <div id="quiz-explanation-box" class="hidden p-5 rounded-2xl bg-emerald-50 border border-emerald-100 space-y-2 animate-fadeIn">
+                        <div class="flex items-center text-emerald-800 font-bold text-xs sm:text-sm">
+                            <i class="fa-solid fa-circle-check mr-2 text-lg"></i> Pembahasan Soal:
+                        </div>
+                        <p id="quiz-explanation-text" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Penjelasan jawaban yang benar akan tampil di sini.
+                        </p>
+                    </div>
+
+                    <!-- Navigation Action -->
+                    <div class="flex justify-end pt-4">
+                        <button id="btn-next-question" onclick="nextQuestion()" class="bg-slate-950 hover:bg-slate-900 text-white font-bold px-6 py-3 rounded-xl text-xs transition flex items-center gap-2 cursor-not-allowed" disabled>
+                            Lanjut <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RESULT SCREEN (Initially Hidden) -->
+                <div id="quiz-result-screen" class="hidden text-center py-8 space-y-6 max-w-md mx-auto animate-fadeIn">
+                    <div class="relative inline-block">
+                        <!-- Circular Score Visualization -->
+                        <div class="w-36 h-36 rounded-full border-8 border-slate-100 flex items-center justify-center mx-auto">
+                            <span id="quiz-score-circle" class="font-bold text-4xl text-slate-900">0</span>
+                        </div>
+                        <div class="absolute -bottom-2 right-4 bg-amber-500 text-slate-950 p-2 rounded-full shadow-md text-xs font-bold">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h3 id="quiz-feedback-title" class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Hebat! Kamu Menyelesaikan Kuis</h3>
+                        <p id="quiz-feedback-desc" class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                            Kamu berhasil menjawab <span id="correct-count">0</span> dari 5 soal dengan benar.
+                        </p>
+                    </div>
+
+                    <!-- Score detail box -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 grid grid-cols-2 gap-4 text-center">
+                        <div>
+                            <span class="block text-[10px] text-slate-400 uppercase font-bold">Akurasi</span>
+                            <span id="quiz-accuracy" class="text-sm font-bold text-slate-800">100%</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-slate-400 uppercase font-bold">Peringkat</span>
+                            <span id="quiz-tier" class="text-sm font-bold text-amber-600">Pelajar Pancasila</span>
+                        </div>
+                    </div>
+
+                    <!-- Reset & Link Out Actions -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button onclick="restartQuiz()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-3 rounded-xl text-xs transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-arrows-rotate"></i> Ulangi Kuis
+                        </button>
+                        <button onclick="switchTab('media-ar')" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-5 py-3 rounded-xl text-xs transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cube"></i> Belajar via 3D AR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200/80 py-8 text-center text-xs text-slate-400 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 space-y-3">
+            <p>
+                © 2026 Media Pembelajaran Pendidikan Pancasila Fase E (Kelas X SMA)
+            </p>
+            <div class="flex justify-center space-x-4 text-[11px] font-medium text-slate-500">
+                <a href="https://asblr.com/KwRUct" target="_blank" class="hover:text-amber-600 transition underline flex items-center gap-1">
+                    <i class="fa-solid fa-user-check"></i> Profil Penyusun di Assemblr Space
+                </a>
+                <span>•</span>
+                <a href="#" onclick="switchTab('beranda')" class="hover:text-amber-600 transition">Halaman Utama</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE APP CONTROLLER SCRIPT -->
+    <script>
+        // 1. Navigation / Tab Controller
+        function switchTab(tabId) {
+            // Hide all tab panes
+            const panes = document.querySelectorAll('.tab-pane');
+            panes.forEach(pane => pane.classList.add('hidden'));
+            panes.forEach(pane => pane.classList.remove('block'));
+
+            // Show active tab
+            const activePane = document.getElementById(`tab-content-${tabId}`);
+            if (activePane) {
+                activePane.classList.remove('hidden');
+                activePane.classList.add('block');
+            }
+
+            // Update desktop nav buttons
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900');
+            });
+
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+                activeBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+            }
+
+            // Update mobile bottom nav buttons
+            const mobBtns = document.querySelectorAll('.mob-tab-btn');
+            mobBtns.forEach(btn => {
+                btn.classList.remove('text-garuda-red');
+                btn.classList.add('text-slate-400');
+            });
+
+            const activeMobBtn = document.getElementById(`mob-btn-${tabId}`);
+            if (activeMobBtn) {
+                activeMobBtn.classList.remove('text-slate-400');
+                activeMobBtn.classList.add('text-garuda-red');
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. Sub-Materi Controller
+        function switchMateriSub(subId) {
+            // Hide all sub material panes
+            const panes = document.querySelectorAll('.materi-content-pane');
+            panes.forEach(pane => {
+                pane.classList.add('hidden');
+                pane.classList.remove('block');
+            });
+
+            // Show selected
+            const activePane = document.getElementById(`materi-content-${subId}`);
+            if (activePane) {
+                activePane.classList.remove('hidden');
+                activePane.classList.add('block');
+            }
+
+            // Reset tab button styles
+            const btns = document.querySelectorAll('.materi-tab-btn');
+            btns.forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+                // replace active amber dot with grey dot
+                const dot = btn.querySelector('span');
+                if (dot) {
+                    dot.classList.remove('bg-amber-400');
+                    dot.classList.add('bg-slate-400');
+                }
+            });
+
+            // Set current active button
+            const activeBtn = document.getElementById(`btn-${subId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                const dot = activeBtn.querySelector('span');
+                if (dot) {
+                    dot.classList.remove('bg-slate-400');
+                    dot.classList.add('bg-amber-400');
+                }
+            }
+        }
+
+        // 3. Iframe Embed Updater
+        function updateEmbed() {
+            const embedUrlInput = document.getElementById('embed-url').value;
+            const iframe = document.getElementById('assemblr-iframe');
+            const loadingIndicator = document.getElementById('iframe-loading');
+
+            if (embedUrlInput) {
+                loadingIndicator.style.display = 'flex';
+                iframe.src = embedUrlInput;
+            }
+        }
+
+        // 4. Quiz Logic & Database
+        const quizData = [
+            {
+                question: "Siapa tokoh nasional yang secara eksplisit menyampaikan gagasan tentang azas Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, dan Kesejahteraan Rakyat pada sidang BPUPK tanggal 29 Mei 1945?",
+                options: [
+                    "Prof. Dr. Soepomo",
+                    "Mr. Muhammad Yamin",
+                    "Ir. Soekarno",
+                    "Drs. Mohammad Hatta"
+                ],
+                correct: 1, // Muhammad Yamin
+                explanation: "Mr. Muhammad Yamin mengusulkan dasar negara dalam pidato lisannya pada sidang pertama BPUPK tanggal 29 Mei 1945 yang terdiri atas peri kebangsaan, peri kemanusiaan, peri ketuhanan, peri kerakyatan, dan kesejahteraan rakyat."
+            },
+            {
+                question: "Pancasila memiliki kedudukan sebagai staatsfundamentalnorm bagi Negara Kesatuan Republik Indonesia. Artinya, kedudukan hukum Pancasila adalah...",
+                options: [
+                    "Dapat digantikan sewaktu-waktu melalui amandemen konstitusi",
+                    "Aturan pelengkap jika undang-undang organik belum diatur",
+                    "Sumber dari segala sumber hukum negara yang bersifat fundamental",
+                    "Satu-satunya dokumen sejarah yang diakui Mahkamah Konstitusi"
+                ],
+                correct: 2, // Sumber dari segala sumber hukum
+                explanation: "Staatsfundamentalnorm berarti Pancasila adalah norma dasar negara, menempati urutan hukum tertinggi, dan menjadi sumber serta inspirasi pembuatan seluruh regulasi di bawahnya (sumber dari segala sumber hukum)."
+            },
+            {
+                question: "Seorang pelajar aktif berkampanye di media sosial pribadinya tentang indahnya keragaman budaya nusantara dan menolak keras narasi intoleransi suku dan agama. Aktivitas siswa ini menunjukkan implementasi nilai Pancasila khususnya sila...",
+                options: [
+                    "Pertama (Ketuhanan yang Maha Esa)",
+                    "Kedua (Kemanusiaan yang Adil dan Beradab)",
+                    "Ketiga (Persatuan Indonesia)",
+                    "Kelima (Keadilan Sosial bagi Seluruh Rakyat)"
+                ],
+                correct: 2, // Persatuan Indonesia (sila ke-3)
+                explanation: "Menjaga keutuhan, mencintai keberagaman budaya nusantara, serta menentang isu sara/perpecahan merupakan perwujudan nyata dari Sila Ketiga (Persatuan Indonesia) demi keutuhan bangsa."
+            },
+            {
+                question: "Di era digital, penyebaran berita bohong (hoaks) sangat cepat dan berpotensi memecah belah bangsa. Berdasarkan nilai kerakyatan (Sila 4), sikap bijak yang harus kita lakukan sebelum membagikan informasi adalah...",
+                options: [
+                    "Langsung membagikan karena informasi tersebut terkesan sangat menarik",
+                    "Melakukan verifikasi, check & re-check kebenaran info secara rasional dan objektif",
+                    "Mengabaikan informasi tersebut sepenuhnya tanpa peduli lingkungan sekitar",
+                    "Menyerang pembuat informasi dengan komentar negatif di kolom interaksi"
+                ],
+                correct: 1, // Melakukan verifikasi
+                explanation: "Sila ke-4 menekankan pentingnya hikmat kebijaksanaan dan akal sehat dalam menyaring informasi secara objektif dan bernalar kritis sebelum mengambil keputusan untuk menyebarluaskannya."
+            },
+            {
+                question: "Gotong royong merupakan jiwa dasar kepribadian bangsa Indonesia. Di era modern, aktualisasi gotong royong dapat bermutasi ke ranah digital (gotong royong digital), contohnya adalah...",
+                options: [
+                    "Saling membalas komentar kasar di platform digital",
+                    "Menggunakan bot otomatis untuk menaikkan jumlah pengikut media sosial",
+                    "Menggalang donasi kemanusiaan secara transparan melalui crowdfunding untuk korban bencana",
+                    "Mencuri karya digital orang lain demi kepentingan pribadi yang mendesak"
+                ],
+                correct: 2, // Menggalang donasi kemanusiaan
+                explanation: "Crowdfunding transparan untuk aksi kemanusiaan merupakan evolusi modern dari gotong royong tradisional yang digabungkan dengan teknologi digital untuk kemaslahatan publik."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answerSelected = false;
+
+        function loadQuestion() {
+            answerSelected = false;
+            
+            // Hide explanation
+            document.getElementById('quiz-explanation-box').classList.add('hidden');
+            
+            // Disable next button until answer is chosen
+            const nextBtn = document.getElementById('btn-next-question');
+            nextBtn.disabled = true;
+            nextBtn.classList.add('cursor-not-allowed');
+            nextBtn.classList.remove('bg-amber-500', 'text-slate-900');
+            nextBtn.classList.add('bg-slate-950', 'text-white');
+
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            // Update Title & Progress
+            document.getElementById('quiz-progress-text').innerText = `Soal ${currentQuestionIndex + 1} dari ${quizData.length}`;
+            const progressPct = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+
+            // Set text
+            document.getElementById('quiz-question').innerText = currentQuestion.question;
+
+            // Generate options
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            currentQuestion.options.forEach((option, idx) => {
+                const optButton = document.createElement('button');
+                optButton.className = "quiz-opt-btn text-left p-4 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition text-xs sm:text-sm font-medium flex items-start gap-3 bg-white";
+                optButton.innerHTML = `
+                    <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-slate-100 text-slate-500 font-bold flex items-center justify-center text-xs uppercase">${String.fromCharCode(65 + idx)}</span>
+                    <span class="text-slate-700">${option}</span>
+                `;
+                optButton.onclick = () => selectAnswer(idx, optButton);
+                optionsContainer.appendChild(optButton);
+            });
+        }
+
+        function selectAnswer(selectedIndex, clickedButton) {
+            if (answerSelected) return; // Prevent clicking multiple options
+            answerSelected = true;
+
+            const currentQuestion = quizData[currentQuestionIndex];
+            const correctIndex = currentQuestion.correct;
+            const optionButtons = document.querySelectorAll('.quiz-opt-btn');
+
+            // Feedback Visual
+            optionButtons.forEach((btn, idx) => {
+                btn.disabled = true; // Disable further clicks
+                const numBox = btn.querySelector('span:first-child');
+
+                if (idx === correctIndex) {
+                    // Correct Option Style
+                    btn.className = "quiz-opt-btn text-left p-4 rounded-xl border-emerald-500 bg-emerald-50 text-emerald-950 transition text-xs sm:text-sm font-medium flex items-start gap-3";
+                    numBox.className = "flex-shrink-0 w-6 h-6 rounded-lg bg-emerald-500 text-white font-bold flex items-center justify-center text-xs";
+                    numBox.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex) {
+                    // Wrong Selected Option Style
+                    btn.className = "quiz-opt-btn text-left p-4 rounded-xl border-red-500 bg-red-50 text-red-950 transition text-xs sm:text-sm font-medium flex items-start gap-3";
+                    numBox.className = "flex-shrink-0 w-6 h-6 rounded-lg bg-red-500 text-white font-bold flex items-center justify-center text-xs";
+                    numBox.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                } else {
+                    // Inactive Options
+                    btn.className = "quiz-opt-btn text-left p-4 rounded-xl border-slate-100 bg-slate-50 text-slate-400 opacity-60 transition text-xs sm:text-sm font-medium flex items-start gap-3";
+                }
+            });
+
+            // Adjust Score
+            if (selectedIndex === correctIndex) {
+                score += 20; // 5 questions * 20 = 100 max
+            }
+
+            // Show Explanation
+            document.getElementById('quiz-explanation-text').innerText = currentQuestion.explanation;
+            document.getElementById('quiz-explanation-box').classList.remove('hidden');
+
+            // Enable Next Button
+            const nextBtn = document.getElementById('btn-next-question');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('cursor-not-allowed', 'bg-slate-950', 'text-white');
+            nextBtn.classList.add('bg-amber-500', 'text-slate-900', 'hover:bg-amber-600');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            // Hide Play Area
+            document.getElementById('quiz-play-screen').classList.add('hidden');
+            
+            // Show Result Area
+            const resultScreen = document.getElementById('quiz-result-screen');
+            resultScreen.classList.remove('hidden');
+
+            // Set final scores
+            document.getElementById('quiz-score-circle').innerText = score;
+            document.getElementById('correct-count').innerText = score / 20;
+            document.getElementById('quiz-accuracy').innerText = `${(score / 100) * 100}%`;
+
+            // Adjust Tier Feedback
+            let tierTitle = "Belajar Lagi";
+            let feedbackTitle = "Butuh Sedikit Evaluasi!";
+            let feedbackDesc = "Mari baca kembali materi sejarah rumusan Pancasila dan gunakan media 3D untuk memvisualisasikannya.";
+            
+            if (score === 100) {
+                tierTitle = "Duta Pancasila";
+                feedbackTitle = "Luar Biasa! Sempurna!";
+                feedbackDesc = "Kamu memiliki pemahaman luar biasa tentang dasar negara, kedudukan, dan penerapan Pancasila di era modern.";
+            } else if (score >= 60) {
+                tierTitle = "Pelajar Pancasila";
+                feedbackTitle = "Pemahaman Cukup Baik!";
+                feedbackDesc = "Pertahankan prestasimu dan pelajari sisa materi yang masih keliru secara seksama.";
+            }
+
+            document.getElementById('quiz-tier').innerText = tierTitle;
+            document.getElementById('quiz-feedback-title').innerText = feedbackTitle;
+            document.getElementById('quiz-feedback-desc').innerHTML = `Kamu berhasil menjawab <strong class="text-slate-900 font-bold">${score / 20} dari 5</strong> soal dengan benar. ${feedbackDesc}`;
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-play-screen').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Initialize App on Page Load
+        window.onload = function() {
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>
